@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>AI 비서실</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Login Gate -->
+    <section id="login-view" class="login-view" aria-label="로그인">
+      <div class="login-card">
+        <div class="brand-badge">🤖 AI 비서실</div>
+        <h1>동휘님 전용<br />에이전트 릴레이</h1>
+        <p class="muted">허용된 Google 계정으로 로그인하면 비서실 지시와 뮤즈·피클 자동 회의방이 열립니다.</p>
+        <div id="google-btn-wrap" class="google-btn-wrap"></div>
+        <p id="login-error" class="error-msg" hidden></p>
+        <p id="config-warning" class="warn-msg" hidden></p>
+      </div>
+    </section>
+
+    <!-- Main Dashboard -->
+    <div id="main-view" class="main-view" hidden>
+      <header class="topbar">
+        <div>
+          <h1 class="topbar-title">🤖 AI 비서실</h1>
+          <p id="user-email" class="topbar-sub"></p>
+        </div>
+        <div class="topbar-actions">
+          <button id="refresh-btn" class="icon-btn" type="button" title="새로고침">↻</button>
+          <button id="logout-btn" class="ghost-btn" type="button">로그아웃</button>
+        </div>
+      </header>
+
+      <nav class="tabs" role="tablist" aria-label="화면 전환">
+        <button class="tab active" role="tab" aria-selected="true" data-tab="directive">비서실 지시</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="agent-room">에이전트 채팅방</button>
+      </nav>
+
+      <div id="status-bar" class="status-bar" hidden></div>
+
+      <!-- Tab 1: 비서실 지시 -->
+      <main id="panel-directive" class="panel" role="tabpanel">
+        <section class="card compose-card">
+          <div class="card-head">
+            <h2>새 자동 회의 시작</h2>
+            <div class="turn-toggle" role="group" aria-label="자동 회의 턴 수">
+              <button type="button" class="turn-btn active" data-turns="4">4턴</button>
+              <button type="button" class="turn-btn" data-turns="6">6턴</button>
+              <button type="button" class="turn-btn" data-turns="8">8턴</button>
+            </div>
+          </div>
+          <label class="field-label" for="topic-input">회의 주제</label>
+          <input id="topic-input" type="text" placeholder="예: By Design 1호 대본 훅 점검" maxlength="500" />
+          <label class="field-label" for="opening-input">첫 지시 (선택)</label>
+          <textarea id="opening-input" rows="2" placeholder="비워 두면 주제 기준으로 자동 시작합니다."></textarea>
+          <div class="btn-row">
+            <button id="start-meeting-btn" class="primary-btn" type="button">자동 회의 시작</button>
+            <button id="send-directive-btn" class="secondary-btn" type="button">단건 지시 보내기</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2>최근 지시 · 처리 현황</h2>
+            <span id="pending-badge" class="pill">대기 0</span>
+          </div>
+          <div id="directive-list" class="directive-list"></div>
+        </section>
+      </main>
+
+      <!-- Tab 2: 에이전트 채팅방 -->
+      <main id="panel-agent-room" class="panel" role="tabpanel" hidden>
+        <div class="legend">
+          <span class="dot-chip chip-web">동휘님</span>
+          <span class="dot-chip chip-muse">뮤즈</span>
+          <span class="dot-chip chip-pickle">피클</span>
+        </div>
+        <div id="chat-feed" class="chat-feed"></div>
+      </main>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
